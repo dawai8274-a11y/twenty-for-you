@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Savana Valerian! — Digital Memory Book</title>
+  <meta
+    name="description"
+    content="A little digital memory book built with love, just for you — Savana Valerian."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=PT+Sans:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..600,0..1&display=block"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Digital Memory Book Stage (Clean, unobstructed on mobile & desktop) -->
+  <main class="book-stage" id="book-stage" aria-live="polite">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section id="slide-1" data-slide="1" class="slide slide-cover">
+      <div style="height: 6px;"></div>
+
+      <div class="cover-center">
+        <div class="cover-row">
+          <h1 class="font-display display-lg">Happy</h1>
+          <button type="button" class="interactive-asset" data-pop="🐾,✨,🎉" aria-label="Kucing lucu ulang tahun">
+            <img
+              src="assets/kucing-topi.png"
+              alt="Kucing lucu memakai topi ulang tahun"
+              class="cover-sticker asset-cutout float-slow"
+            />
+          </button>
+        </div>
+
+        <div class="cover-row">
+          <button type="button" class="interactive-asset" data-pop="💌,❤️,✨" aria-label="Amplop surat dan pena bulu">
+            <img
+              src="assets/amplop-pena-bulu.png"
+              alt="Amplop surat dan pena bulu"
+              class="cover-sticker asset-cutout float-delayed"
+            />
+          </button>
+          <span class="font-display display-lg">Birthday</span>
+        </div>
+
+        <p class="subtitle-serif">Savana Valerian!</p>
+      </div>
+
+      <footer class="cover-footer">
+        <p class="body-quote">
+          &ldquo;A little digital memory book built with love, just for you&rdquo;
+        </p>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 2: PILIH KATA KUNCI ==================== -->
+    <section id="slide-2" data-slide="2" class="slide" hidden>
+      <img
+        src="assets/gembok-hati.png"
+        alt=""
+        aria-hidden="true"
+        class="padlock-deco padlock-left asset-cutout"
+      />
+      <img
+        src="assets/gembok-hati.png"
+        alt=""
+        aria-hidden="true"
+        class="padlock-deco padlock-right asset-cutout"
+      />
+
+      <div class="passcode-wrap">
+        <div class="passcode-header">
+          <h2 class="font-display display-lg">Pilih Kata Kunci</h2>
+          <p class="passcode-sub">untuk membuka hadiah</p>
+        </div>
+
+        <div class="passcode-grid" role="group" aria-label="Pilihan kata kunci">
+          <button type="button" class="passcode-btn" data-code="140925">140925</button>
+          <button type="button" class="passcode-btn" data-code="091424">091424</button>
+          <button type="button" class="passcode-btn" data-code="140824">140824</button>
+          <button type="button" class="passcode-btn" data-code="140924">140924</button>
+          <button type="button" class="passcode-btn" data-code="190424">190424</button>
+          <button type="button" class="passcode-btn" data-code="140624">140624</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: 202 MY FAVORITE PERSON ==================== -->
+    <section id="slide-3" data-slide="3" class="slide" hidden>
+      <svg class="heart-cluster heart-cluster-left" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M22 18c-3-4-9-4-12 0s-2 9 12 18c14-9 15-14 12-18s-9-4-12 0z"></path>
+        <path d="M44 12c-2-2.5-6-2.5-8 0s-1.5 6 8 12c9.5-6 10-9.5 8-12s-6-2.5-8 0z" opacity="0.8"></path>
+        <path d="M42 38c-2-2.5-6-2.5-8 0s-1.5 6 8 12c9.5-6 10-9.5 8-12s-6-2.5-8 0z" opacity="0.65"></path>
+      </svg>
+      <svg class="heart-cluster heart-cluster-right" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M22 18c-3-4-9-4-12 0s-2 9 12 18c14-9 15-14 12-18s-9-4-12 0z"></path>
+        <path d="M44 12c-2-2.5-6-2.5-8 0s-1.5 6 8 12c9.5-6 10-9.5 8-12s-6-2.5-8 0z" opacity="0.8"></path>
+        <path d="M42 38c-2-2.5-6-2.5-8 0s-1.5 6 8 12c9.5-6 10-9.5 8-12s-6-2.5-8 0z" opacity="0.65"></path>
+      </svg>
+
+      <div class="fav-center">
+        <div class="num-202-row">
+          <span class="giant-two">2</span>
+          <button type="button" class="interactive-asset tactile-press" data-pop="🎂,❤️,✨" aria-label="Foto masa kecil potongan koran">
+            <img
+              src="assets/foto-kecil-koran.png"
+              alt="Foto masa kecil bergaya potongan kertas koran"
+              class="child-cake-img asset-cutout float-slow"
+            />
+          </button>
+          <span class="giant-two">0</span>
+        </div>
+        <h2 class="font-display display-lg">Happy Birthday</h2>
+        <p class="subtitle-serif">My Favorite Person!</p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: SURAT ULANG TAHUN ==================== -->
+    <section id="slide-4" data-slide="4" class="slide slide-letter" hidden>
+      <!-- Curved Infinite-Looping 35mm Filmstrip Corner -->
+      <div class="curved-film-corner" aria-hidden="true">
+        <svg viewBox="0 0 340 300" class="curved-film-svg" fill="none">
+          <!-- Curved dark 35mm film ribbon -->
+          <path
+            d="M -30 -18 C 80 14, 180 68, 252 152 C 296 204, 330 258, 362 316"
+            stroke="#2B1414"
+            stroke-width="76"
+            stroke-linecap="round"
+          />
+          <!-- Animated outer sprocket holes -->
+          <path
+            class="sprocket-flow"
+            d="M -12 -46 C 98 -14, 200 42, 274 128 C 318 180, 352 234, 384 292"
+            stroke="#F5F3EE"
+            stroke-width="6"
+            stroke-dasharray="7 9"
+            opacity="0.86"
+          />
+          <!-- Animated inner sprocket holes -->
+          <path
+            class="sprocket-flow"
+            d="M -48 10 C 62 42, 160 94, 230 176 C 274 228, 308 282, 340 340"
+            stroke="#F5F3EE"
+            stroke-width="6"
+            stroke-dasharray="7 9"
+            opacity="0.86"
+          />
+        </svg>
+
+        <div class="curved-film-frames">
+          <div class="curved-film-frame" style="--i: 0"><img src="assets/gallery/photo-1.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 1"><img src="assets/gallery/photo-2.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 2"><img src="assets/gallery/photo-3.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 3"><img src="assets/gallery/photo-4.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 4"><img src="assets/gallery/photo-5.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 5"><img src="assets/gallery/photo-6.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 6"><img src="assets/gallery/photo-7.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 7"><img src="assets/gallery/photo-8.jpeg" alt="" /></div>
+        </div>
+      </div>
+
+      <div class="letter-grid">
+        <div class="letter-left">
+          <h2 class="font-display display-md">
+            Happy<br />Birthday
+          </h2>
+          <button
+            type="button"
+            class="interactive-asset tactile-press"
+            data-lightbox="assets/polaroid-client.png"
+            data-caption="Our Happy Day! ❤️"
+            aria-label="Perbesar foto polaroid berdua"
+          >
+            <img
+              src="assets/polaroid-client.png"
+              alt="Foto polaroid berdua"
+              class="polaroid-img asset-cutout float-polaroid"
+            />
+          </button>
+          <span class="tap-chip">Tap foto untuk perbesar ✨</span>
+        </div>
+
+        <article class="maroon-card">
+          <h3>Happy birthday, cintaku!</h3>
+          <p>
+            Di hari spesial ini dan hari hari berikutnya, semoga kamu selalu di beri kebahagian dan kemudahan di setiap langkah kamu ya sayang, terima kasih sudah lahir ke dunia dan jadi bagian paling indah di hidup poy, terima kasih sudah jadi hal yang paling poy syukuri karna bertemu manusia sebaik kamu.
+          </p>
+          <p>
+            Semoga dengan bertambahnya umur kamu, makin bertambah juga rasa bahagia, ketenangan, kemudahan dan kekuatan untuk menghadapi hal hal yang akan datang di hari berikutnya, semoga apa yang kamu impikan bisa diraih di waktu yang tepat, inget ya sayang, apapun yang terjadi di depan, kamu ga akan pernah sendirian, akan selalu ada poy dibarisan terdepan untuk mendukung dan menemani kamu disuka dan dukanya kamu.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: PETA JARAK PADANG - JAMBI ==================== -->
+    <section id="slide-5" data-slide="5" class="slide slide-map" hidden>
+      <div class="map-bg-wrap" aria-hidden="true">
+        <img src="assets/map-2d-bg.jpg" alt="" class="map-bg-img" />
+        <div class="map-bg-vignette"></div>
+      </div>
+
+      <div class="map-top-chip">
+        <span id="map-distance-chip" class="tap-chip">Padang ❤️ Jambi • Tap pin kota</span>
+      </div>
+
+      <div class="map-stage">
+        <button type="button" class="city-pin" data-city="Padang" data-pop="📍,❤️,✈️">
+          <div class="pin-ring">
+            <img src="assets/pin-padang.jpeg" alt="Foto kenangan di Padang" />
+          </div>
+          <div class="pin-tip"></div>
+          <span class="font-display display-md city-label">Padang</span>
+        </button>
+
+        <div class="flight-path-wrap" aria-hidden="true">
+          <svg id="flight-svg" viewBox="0 0 360 120" class="flight-svg" fill="none">
+            <path
+              id="flight-route"
+              class="flight-dash"
+              d="M10 85 C 90 110, 150 95, 175 65 C 195 40, 155 25, 145 50 C 135 75, 220 95, 330 35"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            ></path>
+            <g>
+              <!-- Airplane nose pointing right (+X) so rotate="auto" flies forward! -->
+              <path
+                d="M14 0 C14 -1.6 10 -2.4 5 -2.4 L-2 -11 L-5 -11 L-1 -2.4 L-8 -2.4 L-11 -6 L-13.5 -6 L-11.5 0 L-13.5 6 L-11 6 L-8 2.4 L-1 2.4 L-5 11 L-2 11 L5 2.4 C10 2.4 14 1.6 14 0 Z"
+                fill="currentColor"
+              >
+                <animateMotion id="plane-motion" dur="5.5s" begin="0s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#flight-route"></mpath>
+                </animateMotion>
+              </path>
+            </g>
+          </svg>
+        </div>
+
+        <button type="button" class="city-pin" data-city="Jambi" data-pop="📍,❤️,💌">
+          <div class="pin-ring">
+            <img src="assets/pin-jambi.jpeg" alt="Foto di Jambi" />
+          </div>
+          <div class="pin-tip"></div>
+          <span class="font-display display-md city-label">Jambi</span>
+        </button>
+      </div>
+
+      <article class="maroon-card map-banner">
+        <p>
+          Meskipun waktu dan kesibukkan sering ngebuat kita sulit buat menghabiskan waktu bersama dan jarak membatasi kita untuk merayakan hari spesial ini secara langsung, tapi rasa sayang dan doa poy selalu sampai untuk sayang tanpa berkurang sedikitpun, terima kasih sayang sudah bertahan, mengusahakan rasa aman buat poy dan membuktikan bahwa ruang yang membentang diantara kita tidak pernah cukup jauh untuk menandingi eratnya hubungan kita dan tidak pernah membatasi betapa banyaknya rasa cinta yang kamu beri buat poy.
+        </p>
+      </article>
+    </section>
+
+    <!-- ==================== SLIDE 6: KENAPA KAMU SPESIAL ==================== -->
+    <section id="slide-6" data-slide="6" class="slide slide-special" hidden>
+      <div class="special-heading">
+        <svg class="special-heart-inline" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M22 18c-3-4-9-4-12 0s-2 9 12 18c14-9 15-14 12-18s-9-4-12 0z"></path>
+          <path d="M44 12c-2-2.5-6-2.5-8 0s-1.5 6 8 12c9.5-6 10-9.5 8-12s-6-2.5-8 0z" opacity="0.75"></path>
+        </svg>
+        <h2 class="font-display display-md" style="text-align: center;">
+          Kenapa Kamu Spesial Banget ?
+        </h2>
+        <svg class="special-heart-inline" style="transform: scaleX(-1);" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M22 18c-3-4-9-4-12 0s-2 9 12 18c14-9 15-14 12-18s-9-4-12 0z"></path>
+          <path d="M44 12c-2-2.5-6-2.5-8 0s-1.5 6 8 12c9.5-6 10-9.5 8-12s-6-2.5-8 0z" opacity="0.75"></path>
+        </svg>
+      </div>
+
+      <div class="special-cards">
+        <article class="maroon-card special-card" data-pop="😊,❤️,✨" tabindex="0">
+          <h3>Cara Kamu Menjadi Diri Sendiri</h3>
+          <p>
+            Sayang nggak perlu jadi orang lain atau berusaha terlihat sempurna di depan poy. Just be you, sayang. Karena buat poy, kamu yang sekarang, dengan segala hal yang ada dalam dirimu, sudah lebih dari cukup untuk membuat poy bersyukur punya kamu.
+          </p>
+        </article>
+
+        <article class="maroon-card special-card" data-pop="🥰,💖,✨" tabindex="0">
+          <h3>Hal-hal Kecil Tentang Kamu</h3>
+          <p>
+            Ada banyak hal kecil tentang kamu yang mungkin menurut sayang biasa aja, tapi justru jadi hal-hal yang paling poy suka, gimana cara sayang bicara, kebiasaan-kebiasaan kecil kamu, sampai hal random yang selalu kamu lakukan. Dan semua hal hal kecil itu selalu bikin poy jatuh hati berkali kali.
+          </p>
+        </article>
+
+        <article class="maroon-card special-card" data-pop="🌍,💭,❤️" tabindex="0">
+          <h3>Cara Kamu Melihat Dunia</h3>
+          <p>
+            Poy suka dengerin semua cerita-cerita sayang, gimana kamu memberikan pendapat, bahkan hal-hal sederhana yang kamu ceritakan dengan antusias. Poy happy bisa sedikit banyak melihat dari sudut pandang kamu, tau apa yang kamu suka, apa yang kamu impikan, dan bagaimana kamu melihat dunia dengan caramu sendiri.
+          </p>
+        </article>
+
+        <article class="maroon-card special-card" data-pop="🌸,💌,💖" tabindex="0">
+          <h3>Keberadaan</h3>
+          <p>
+            Selain semua usaha dan rasa bahagia yang selalu kamu beri ke poy, &ldquo;keberadaan&rdquo; kamu selalu jadi hal yang paling menyenangkan, selalu jadi bagian yang paling poy tunggu, cukup dengan tau kamu ada, mendengar suara kamu, atau menerima pesan kecil dari sayang, rasanya sudah bikin hari poy jauh lebih baik. Karena kehadiran kamu selalu punya tempat yang istimewa buat poy.
+          </p>
+        </article>
+
+        <article class="maroon-card special-card" data-pop="🤍,🫂,⭐" tabindex="0">
+          <h3>Segala Versi Dirimu</h3>
+          <p>
+            Poy selalu mau mengenal semua versi kamu. Bukan cuma kamu yang sedang bahagia dan penuh semangat, tapi juga kamu yang sedang capek, banyak pikiran, atau lagi nggak tau harus bagaimana. Sayang nggak harus selalu terlihat baik-baik aja di depan poy. Poy selalu menyayangi dan akan nemenin kamu, bahkan di hari-hari ketika kamu sedang kesulitan menyayangi dirimu sendiri.
+          </p>
+        </article>
+
+        <article class="maroon-card special-card" data-pop="❤️,💍,✨" tabindex="0">
+          <h3>Karena Kamu Adalah Kamu</h3>
+          <p>
+            Bagian terpenting dari apa yang poy sampaikan adalah sesuatu yang bikin kamu begitu spesial buat poy itu jawabannya nggak pernah rumit. It&rsquo;s simply you. Bukan karena apa yang kamu punya, seberapa hebat kamu, atau apa yang bisa kamu berikan untuk poy. Poy mencintai kamu karena kamu adalah kamu, dengan segala kurang dan lebihnya. Dan kalau boleh memilih lagi, poy tetap mau mengenal dan jatuh cinta sama orang yang sama, yaitu kamu.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: I LOVE YOU + FLOATING PHOTOBOOTH ==================== -->
+    <section id="slide-7" data-slide="7" class="slide slide-ily" hidden>
+      <!-- Curved Infinite-Looping 35mm Filmstrip Corner -->
+      <div class="curved-film-corner" aria-hidden="true">
+        <svg viewBox="0 0 340 300" class="curved-film-svg" fill="none">
+          <path
+            d="M -30 -18 C 80 14, 180 68, 252 152 C 296 204, 330 258, 362 316"
+            stroke="#2B1414"
+            stroke-width="76"
+            stroke-linecap="round"
+          />
+          <path
+            class="sprocket-flow"
+            d="M -12 -46 C 98 -14, 200 42, 274 128 C 318 180, 352 234, 384 292"
+            stroke="#F5F3EE"
+            stroke-width="6"
+            stroke-dasharray="7 9"
+            opacity="0.86"
+          />
+          <path
+            class="sprocket-flow"
+            d="M -48 10 C 62 42, 160 94, 230 176 C 274 228, 308 282, 340 340"
+            stroke="#F5F3EE"
+            stroke-width="6"
+            stroke-dasharray="7 9"
+            opacity="0.86"
+          />
+        </svg>
+
+        <div class="curved-film-frames">
+          <div class="curved-film-frame" style="--i: 0"><img src="assets/gallery/photo-5.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 1"><img src="assets/gallery/photo-6.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 2"><img src="assets/gallery/photo-7.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 3"><img src="assets/gallery/photo-8.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 4"><img src="assets/gallery/photo-1.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 5"><img src="assets/gallery/photo-2.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 6"><img src="assets/gallery/photo-3.jpeg" alt="" /></div>
+          <div class="curved-film-frame" style="--i: 7"><img src="assets/gallery/photo-4.jpeg" alt="" /></div>
+        </div>
+      </div>
+      <div class="ily-grid">
+        <div class="photobooth-stage">
+          <span class="photobooth-header-badge">I L Y</span>
+          <div
+            class="photobooth-trigger tactile-press"
+            data-lightbox="assets/photo-strip-client.png"
+            data-caption="Photobooth Kenangan Kita ❤️"
+          >
+            <div class="photobooth-float-wrap float-photobooth">
+              <img
+                src="assets/photo-strip-client.png"
+                alt="Kolase photobooth kenangan delapan pose"
+                class="photobooth-strip"
+              />
+              <!-- 8 clickable hotspots aligned to each individual photo frame -->
+              <button type="button" class="pb-hotspot pb-left" data-gallery-idx="0" style="left:14.55%;top:12.87%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 1"></button>
+              <button type="button" class="pb-hotspot pb-left" data-gallery-idx="1" style="left:15.89%;top:28.44%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 2"></button>
+              <button type="button" class="pb-hotspot pb-left" data-gallery-idx="2" style="left:17.24%;top:44.01%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 3"></button>
+              <button type="button" class="pb-hotspot pb-left" data-gallery-idx="3" style="left:18.58%;top:59.59%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 4"></button>
+              <button type="button" class="pb-hotspot pb-right" data-gallery-idx="4" style="left:61.83%;top:29.77%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 5"></button>
+              <button type="button" class="pb-hotspot pb-right" data-gallery-idx="5" style="left:59.61%;top:45.29%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 6"></button>
+              <button type="button" class="pb-hotspot pb-right" data-gallery-idx="6" style="left:57.38%;top:60.81%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 7"></button>
+              <button type="button" class="pb-hotspot pb-right" data-gallery-idx="7" style="left:55.16%;top:76.33%;width:29.97%;height:14.30%;" aria-label="Lihat foto kenangan 8"></button>
+            </div>
+          </div>
+          <span class="tap-chip">Tap tiap foto untuk lihat satu per satu 📸</span>
+        </div>
+
+        <div class="ily-right">
+          <div class="ily-title-row">
+            <h2 class="font-display display-md">I Love You</h2>
+          </div>
+
+          <article class="maroon-card">
+            <p>
+              Hari ini bukan cuma tentang bertambahnya usia kamu, tapi tentang merayakan hadirnya kamu di dunia ini, merayakan keberhasilan kamu untuk tetap bertahan meski hidup ga selalu bersikap baik ke kamu, terimakasih selalu berusaha menjadi sosok yang sangat luar biasa walaupun poy tau hidup ga selalu baik baik aja.
+            </p>
+            <p>
+              Proud of you sayangku, poy bukan cuma bangga atas apa yang sudah kamu dapatkan hari ini, tapi poy selalu bangga dengan semua usaha yang sudah kamu perjuangkan.
+            </p>
+            <p>
+              Semoga kamu dikelilingi orang yang menyayangimu ya sayang, terimakasih sudah mau bertahan, hidup lebih lama buat poy ya sayang, tetap jadi diri sendiri yang hangat dan mengagumkan seperti yang poy kenal, terimakasih sudah jadi pacar, sahabat, superheroo dan semua peran keren yang kamu beri buat poy, kamu lebih dari kata luar biasa.
+            </p>
+
+            <div class="ily-card-footer">
+              <p class="italic" style="margin: 0;">
+                Happy birthday cintaku, i love you to the moon and back, to infinity and beyond, and in every lifetime in between. You&rsquo;re my sweetest forever.
+              </p>
+              <button type="button" id="btn-love-burst" class="btn-love-burst" data-pop="❤️,💖,💕,✨">
+                Kirim Cinta ❤️
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SPECIAL VIDEO MEMORY ==================== -->
+    <section id="slide-8" data-slide="8" class="slide slide-video" hidden>
+      <div class="video-solo-stage">
+        <h2 class="font-display display-md">Our Special Moment</h2>
+
+        <div id="video-player-card" class="iphone-player-card tactile-press">
+          <div class="iphone-player-shell float-slow">
+            <!-- Top Square Video Screen -->
+            <div class="iphone-video-screen" id="video-screen-toggle" role="button" tabindex="0" aria-label="Putar atau jeda video">
+              <video
+                id="memory-video"
+                src="assets/memory-video.mp4"
+                playsinline
+                loop
+                preload="metadata"
+                class="memory-video-el"
+              ></video>
+              <div class="video-play-overlay" aria-hidden="true">
+                <span class="material-symbols-outlined">play_arrow</span>
+              </div>
+            </div>
+
+            <!-- Meta Row: iPhone & AirPlay -->
+            <div class="iphone-meta-row">
+              <span class="iphone-device-label">iPhone</span>
+              <span class="material-symbols-outlined iphone-airplay-icon" aria-hidden="true">airplay</span>
+            </div>
+
+            <!-- Live Progress Scrubber + Real Elapsed/Remaining Time -->
+            <div class="iphone-scrubber-wrap">
+              <input
+                id="video-seek"
+                type="range"
+                min="0"
+                max="100"
+                step="0.1"
+                value="0"
+                class="iphone-range"
+                aria-label="Durasi video"
+              />
+              <div class="iphone-time-row">
+                <span id="video-time-elapsed">0:00</span>
+                <span id="video-time-remaining">-0:00</span>
+              </div>
+            </div>
+
+            <!-- Transport Controls: Rewind / Play-Pause / Forward -->
+            <div class="iphone-transport-row">
+              <button type="button" class="iphone-ctrl-btn" data-video-action="rew" aria-label="Mundur 5 detik">
+                <span class="material-symbols-outlined">fast_rewind</span>
+              </button>
+              <button type="button" class="iphone-ctrl-btn iphone-play-btn" data-video-action="toggle" aria-label="Putar atau jeda video">
+                <span id="video-play-icon" class="material-symbols-outlined">play_arrow</span>
+              </button>
+              <button type="button" class="iphone-ctrl-btn" data-video-action="fwd" aria-label="Maju 5 detik">
+                <span class="material-symbols-outlined">fast_forward</span>
+              </button>
+            </div>
+
+            <!-- Real Draggable Volume Control -->
+            <div class="iphone-volume-row">
+              <button type="button" class="iphone-vol-icon-btn" data-video-action="mute" aria-label="Bisukan suara">
+                <span id="video-mute-icon" class="material-symbols-outlined">volume_down</span>
+              </button>
+              <input
+                id="video-volume"
+                type="range"
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.85"
+                class="iphone-range iphone-vol-range"
+                aria-label="Atur volume"
+              />
+              <button type="button" class="iphone-vol-icon-btn" data-video-action="maxvol" aria-label="Volume maksimal">
+                <span class="material-symbols-outlined">volume_up</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <span id="video-status-chip" class="tap-chip">Tap tombol play untuk memutar video 🎬</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: MAKE A WISH ==================== -->
+    <section id="slide-9" data-slide="9" class="slide" hidden>
+      <div class="cover-center">
+        <div class="cover-row">
+          <h2 class="font-display display-lg">Make a</h2>
+          <button
+            type="button"
+            id="btn-make-wish"
+            class="interactive-asset"
+            aria-label="Klik kue untuk membuat harapan ulang tahun"
+            title="Klik untuk membuat harapan!"
+          >
+            <img
+              id="cake-img"
+              src="assets/kue-ulang-tahun.png"
+              alt="Kue ulang tahun dengan lilin menyala"
+              class="cover-sticker asset-cutout cake-glow float-slow"
+            />
+          </button>
+        </div>
+
+        <div class="cover-row">
+          <button type="button" class="interactive-asset" data-pop="💌,✨,🎂" aria-label="Amplop surat dan pena bulu">
+            <img
+              src="assets/amplop-pena-bulu.png"
+              alt="Amplop surat dan pena bulu"
+              class="cover-sticker asset-cutout float-delayed"
+            />
+          </button>
+          <span class="font-display display-lg">Wish</span>
+        </div>
+
+        <p class="subtitle-serif">Happy Birthday</p>
+        <span id="wish-hint" class="tap-chip">Klik kue untuk tiup lilin &amp; buat harapan ✨</span>
+      </div>
+    </section>
+
+    <!-- ==================== PASSCODE MODALS ==================== -->
+    <dialog id="modal-wrong" class="memory-modal" role="alertdialog" aria-labelledby="modal-wrong-title">
+      <div class="modal-inner">
+        <span class="material-symbols-outlined modal-icon" aria-hidden="true">sentiment_dissatisfied</span>
+        <h3 id="modal-wrong-title" class="modal-title">! Kata Kunci Salah !</h3>
+        <button id="btn-modal-back" type="button" class="btn-cream">Back</button>
+      </div>
+    </dialog>
+
+    <dialog id="modal-success" class="memory-modal" aria-labelledby="modal-success-title">
+      <div class="modal-inner">
+        <span class="material-symbols-outlined modal-icon" aria-hidden="true">sentiment_satisfied</span>
+        <h3 id="modal-success-title" class="modal-title">Yayy Berhassill !!</h3>
+        <button id="btn-modal-next" type="button" class="btn-cream">Next</button>
+      </div>
+    </dialog>
+
+    <!-- ==================== PHOTO LIGHTBOX MODAL ==================== -->
+    <dialog id="modal-lightbox" class="lightbox-modal" aria-label="Pratinjau foto">
+      <div class="lightbox-content">
+        <img id="lightbox-img" src="" alt="Pratinjau foto" class="lightbox-img" />
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-actions">
+          <button id="btn-lightbox-prev" type="button" class="btn-cream lightbox-nav-btn" aria-label="Foto sebelumnya" hidden>&larr; Prev</button>
+          <button id="btn-lightbox-close" type="button" class="btn-cream">Tutup</button>
+          <button id="btn-lightbox-next" type="button" class="btn-cream lightbox-nav-btn" aria-label="Foto berikutnya" hidden>Next &rarr;</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- Unified Compact Bottom Navigation Dock (Thumb-friendly & never blocks content) -->
+  <nav class="book-dock" aria-label="Navigasi halaman buku kenangan">
+    <button type="button" id="dock-back" class="dock-btn dock-btn-back" aria-label="Halaman sebelumnya" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 18px;">chevron_left</span>
+      <span class="dock-label-back">Back</span>
+    </button>
+
+    <div class="dock-center">
+      <div class="progress-dots" id="progress-dots">
+        <button type="button" class="dot-btn is-active" data-jump="1" aria-label="Halaman 1: Cover"></button>
+        <button type="button" class="dot-btn" data-jump="2" aria-label="Halaman 2: Pilih Kata Kunci"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="3" aria-label="Halaman 3: My Favorite Person"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="4" aria-label="Halaman 4: Surat Ulang Tahun"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="5" aria-label="Halaman 5: Peta Jarak"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="6" aria-label="Halaman 6: Kenapa Kamu Spesial"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="7" aria-label="Halaman 7: I Love You"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="8" aria-label="Halaman 8: Beautiful Flowers"></button>
+        <button type="button" class="dot-btn is-locked" data-jump="9" aria-label="Halaman 9: Make a Wish"></button>
+      </div>
+      <span class="progress-counter" id="progress-counter">1/9</span>
+    </div>
+
+    <button type="button" id="dock-next" class="dock-btn dock-btn-next" aria-label="Halaman berikutnya">
+      <span id="dock-next-label">Next</span>
+      <span id="dock-next-icon" class="material-symbols-outlined" aria-hidden="true" style="font-size: 18px;">chevron_right</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

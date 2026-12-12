@@ -1,0 +1,31 @@
+# Raw client source files & archives (already processed into assets/)
+poto/
+*.zip
+WhatsApp Video*.mp4
+
+# Design export reference folders
+01_cover_happy_birthday/
+02_pilih_kata_kunci/
+03_202_my_favorite_person/
+04_surat_ulang_tahun/
+05_peta_jarak_jakarta_bandung/
+06_kenapa_kamu_spesial/
+07_i_love_you_photo_strip/
+08_beautiful_flowers/
+09_make_a_wish/
+asset_01_amplop_pena_bulu/
+asset_02_kucing_topi_ulang_tahun/
+asset_03_gembok_hati/
+asset_04_foto_kecil_kue/
+asset_05_polaroid_berdua/
+asset_06_foto_pin_jakarta/
+asset_07_foto_pin_bandung/
+asset_08_photo_strip_4_frame/
+asset_09_buket_bunga_mawar/
+asset_10_kue_ulang_tahun/
+savana_digital_memory_book_interactive/
+savana_memory_book_design_system.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
