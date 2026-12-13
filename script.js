@@ -571,28 +571,17 @@
 
   /* ==================== BACKGROUND MUSIC (SAL PRIADI - SEMUA LAGU CINTA) ==================== */
   const bgMusic = document.getElementById('bg-music');
-  const musicToggle = document.getElementById('music-toggle');
-  const musicStatus = document.getElementById('music-status');
 
-  if (bgMusic && musicToggle) {
+  if (bgMusic) {
     bgMusic.volume = 0.45;
-    let userPausedMusic = false;
     let pausedByVideo = false;
     let hasUnlockedAudio = false;
 
-    function syncMusicUI() {
-      const playing = !bgMusic.paused && !bgMusic.ended;
-      musicToggle.classList.toggle('is-playing', playing);
-      musicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      musicToggle.setAttribute(
-        'aria-label',
-        playing
-          ? 'Jeda musik latar: Sal Priadi - Semua Lagu Cinta'
-          : 'Putar musik latar: Sal Priadi - Semua Lagu Cinta'
-      );
-      if (musicStatus) {
-        musicStatus.textContent = playing ? 'Sal Priadi · Playing' : 'Sal Priadi · Tap to play';
-      }
+    function removeUnlockListeners() {
+      document.removeEventListener('pointerdown', unlockAudioOnFirstInteraction);
+      document.removeEventListener('click', unlockAudioOnFirstInteraction);
+      document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+      document.removeEventListener('keydown', unlockAudioOnFirstInteraction);
     }
 
     function playBgMusic() {
@@ -601,40 +590,27 @@
         promise
           .then(() => {
             hasUnlockedAudio = true;
-            syncMusicUI();
+            removeUnlockListeners();
           })
           .catch(() => {
-            syncMusicUI();
+            // Browser blocked autoplay; will start automatically on first interaction
           });
       } else {
         hasUnlockedAudio = true;
-        syncMusicUI();
+        removeUnlockListeners();
       }
     }
 
-    musicToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (bgMusic.paused) {
-        userPausedMusic = false;
-        pausedByVideo = false;
-        playBgMusic();
-      } else {
-        userPausedMusic = true;
-        pausedByVideo = false;
-        bgMusic.pause();
-        syncMusicUI();
-      }
-    });
-
-    function unlockAudioOnFirstInteraction(e) {
-      if (hasUnlockedAudio || userPausedMusic) return;
-      if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
+    function unlockAudioOnFirstInteraction() {
+      if (hasUnlockedAudio) return;
       const memVid = document.getElementById('memory-video');
       if (memVid && !memVid.paused) return;
       playBgMusic();
     }
 
     document.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { passive: true });
+    document.addEventListener('click', unlockAudioOnFirstInteraction, { passive: true });
+    document.addEventListener('touchstart', unlockAudioOnFirstInteraction, { passive: true });
     document.addEventListener('keydown', unlockAudioOnFirstInteraction);
 
     // Pause background music while Slide 8 memory video plays, then resume automatically
@@ -644,12 +620,11 @@
         if (!bgMusic.paused) {
           pausedByVideo = true;
           bgMusic.pause();
-          syncMusicUI();
         }
       });
 
       const resumeAfterVideo = () => {
-        if (pausedByVideo && !userPausedMusic) {
+        if (pausedByVideo) {
           pausedByVideo = false;
           playBgMusic();
         }
@@ -659,12 +634,8 @@
       memVidForMusic.addEventListener('ended', resumeAfterVideo);
     }
 
-    bgMusic.addEventListener('play', syncMusicUI);
-    bgMusic.addEventListener('pause', syncMusicUI);
-
-    // Attempt immediate gentle autoplay (falls back smoothly to first interaction if browser blocks)
+    // Attempt immediate autoplay (falls back smoothly to first interaction if browser blocks)
     playBgMusic();
-    syncMusicUI();
   }
 
   // Love burst button on Slide 7
