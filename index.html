@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Savana Valerian! — Digital Memory Book</title>
+  <title>Happy Birthday Adhya Satria Kelana Sasmita! — Digital Memory Book</title>
   <meta
     name="description"
-    content="A little digital memory book built with love, just for you — Savana Valerian."
+    content="A little digital memory book built with love, just for you — Adhya Satria Kelana Sasmita."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,8 +23,31 @@
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- Background Music: Sal Priadi - Semua Lagu Cinta -->
+  <audio id="bg-music" src="assets/semua-lagu-cinta.mp3" loop preload="auto"></audio>
+
   <!-- Main Digital Memory Book Stage (Clean, unobstructed on mobile & desktop) -->
   <main class="book-stage" id="book-stage" aria-live="polite">
+    <!-- Floating Background Music Control Pill -->
+    <button
+      type="button"
+      id="music-toggle"
+      class="music-pill"
+      aria-label="Putar musik latar: Sal Priadi - Semua Lagu Cinta"
+      aria-pressed="false"
+      title="Sal Priadi — Semua Lagu Cinta"
+    >
+      <span class="music-disc" aria-hidden="true">
+        <span class="material-symbols-outlined music-disc-icon">music_note</span>
+      </span>
+      <span class="music-meta">
+        <span class="music-title">Semua Lagu Cinta</span>
+        <span class="music-artist" id="music-status">Sal Priadi · Tap to play</span>
+      </span>
+      <span class="music-eq" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
 
     <!-- ==================== SLIDE 1: COVER ==================== -->
     <section id="slide-1" data-slide="1" class="slide slide-cover">
@@ -53,7 +76,7 @@
           <span class="font-display display-lg">Birthday</span>
         </div>
 
-        <p class="subtitle-serif">Savana Valerian!</p>
+        <p class="subtitle-serif">Adhya Satria Kelana Sasmita!</p>
       </div>
 
       <footer class="cover-footer">

@@ -569,6 +569,104 @@
     syncVideoUI();
   }
 
+  /* ==================== BACKGROUND MUSIC (SAL PRIADI - SEMUA LAGU CINTA) ==================== */
+  const bgMusic = document.getElementById('bg-music');
+  const musicToggle = document.getElementById('music-toggle');
+  const musicStatus = document.getElementById('music-status');
+
+  if (bgMusic && musicToggle) {
+    bgMusic.volume = 0.45;
+    let userPausedMusic = false;
+    let pausedByVideo = false;
+    let hasUnlockedAudio = false;
+
+    function syncMusicUI() {
+      const playing = !bgMusic.paused && !bgMusic.ended;
+      musicToggle.classList.toggle('is-playing', playing);
+      musicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      musicToggle.setAttribute(
+        'aria-label',
+        playing
+          ? 'Jeda musik latar: Sal Priadi - Semua Lagu Cinta'
+          : 'Putar musik latar: Sal Priadi - Semua Lagu Cinta'
+      );
+      if (musicStatus) {
+        musicStatus.textContent = playing ? 'Sal Priadi · Playing' : 'Sal Priadi · Tap to play';
+      }
+    }
+
+    function playBgMusic() {
+      const promise = bgMusic.play();
+      if (promise && typeof promise.then === 'function') {
+        promise
+          .then(() => {
+            hasUnlockedAudio = true;
+            syncMusicUI();
+          })
+          .catch(() => {
+            syncMusicUI();
+          });
+      } else {
+        hasUnlockedAudio = true;
+        syncMusicUI();
+      }
+    }
+
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userPausedMusic = false;
+        pausedByVideo = false;
+        playBgMusic();
+      } else {
+        userPausedMusic = true;
+        pausedByVideo = false;
+        bgMusic.pause();
+        syncMusicUI();
+      }
+    });
+
+    function unlockAudioOnFirstInteraction(e) {
+      if (hasUnlockedAudio || userPausedMusic) return;
+      if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
+      const memVid = document.getElementById('memory-video');
+      if (memVid && !memVid.paused) return;
+      playBgMusic();
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { passive: true });
+    document.addEventListener('keydown', unlockAudioOnFirstInteraction);
+
+    // Pause background music while Slide 8 memory video plays, then resume automatically
+    const memVidForMusic = document.getElementById('memory-video');
+    if (memVidForMusic) {
+      memVidForMusic.addEventListener('play', () => {
+        if (!bgMusic.paused) {
+          pausedByVideo = true;
+          bgMusic.pause();
+          syncMusicUI();
+        }
+      });
+
+      const resumeAfterVideo = () => {
+        if (pausedByVideo && !userPausedMusic) {
+          pausedByVideo = false;
+          playBgMusic();
+        }
+      };
+
+      memVidForMusic.addEventListener('pause', resumeAfterVideo);
+      memVidForMusic.addEventListener('ended', resumeAfterVideo);
+    }
+
+    bgMusic.addEventListener('play', syncMusicUI);
+    bgMusic.addEventListener('pause', syncMusicUI);
+
+    // Attempt immediate gentle autoplay (falls back smoothly to first interaction if browser blocks)
+    playBgMusic();
+    syncMusicUI();
+  }
+
   // Love burst button on Slide 7
   const btnLoveBurst = document.getElementById('btn-love-burst');
   if (btnLoveBurst) {
